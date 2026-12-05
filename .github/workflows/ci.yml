@@ -18,9 +18,10 @@ jobs:
       - name: Install Npm Packages
         run: npm install --prefix frontend
       - name: RunLint
-        run: npm run lint
+        run: npm run lint --prefix frontend
+
       - name: Run tests
-        run: npm runtest
+        run: npm test --prefix frontend
         
   #     - name: Docker Build
         
