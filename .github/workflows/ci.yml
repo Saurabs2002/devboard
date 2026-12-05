@@ -4,7 +4,29 @@ on:
   push:
     branches: [main]
 jobs:
+  run-linters:
+    name: Run Linters
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run linters
+        uses: wearerequired/lint-action@v3
+        with:
+          eslint: true
+          prettier: true
   build-and-push:
+    needs: [run-linters]
     runs-on: ubuntu-latest
     steps:
       - name: Code Checkout
