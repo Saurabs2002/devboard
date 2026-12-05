@@ -26,14 +26,14 @@ jobs:
       - name: Docker login
         uses: docker/login-action@v4
         with:
-          username: ${{ vars.DOCKER_USERNAME }}
-          password: ${{ secrets.DOCKER_PASSWORD }}
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_PASSWORD }}
       - name: Build and Push Docker Image
         uses: docker/build-push-action@v7
         with:
           context: ./frontend
           push: true
-          tags: ${{ vars.DOCKER_USERNAME }}/devboard-frontend:latest
+          tags: ${{ vars.DOCKERHUB_USERNAME }}/devboard-frontend:latest
              
 
   # backend:
