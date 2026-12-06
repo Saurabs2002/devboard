@@ -13,3 +13,7 @@ jobs:
   # Dependency Scan stage (with shift left)
   dependency-scan:
     uses: ./.github/workflows/dependency-scan.yml
+
+  # Docker Scan stage (with shift left)
+  docker-scan:
+    uses: ./.github/workflows/docker-scan.yml
