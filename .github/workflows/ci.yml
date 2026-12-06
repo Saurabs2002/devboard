@@ -1,8 +1,7 @@
 # Goal: I have to lint,Build the image for  Devboard Frontend and backend and push to Docker hub
 name: CI
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 jobs:
   frontend:
     runs-on: ubuntu-latest
