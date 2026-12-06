@@ -24,5 +24,5 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
       - name: Deploy conatiner with Docker compose
         run: |
-          docker compose pull
+          docker compose build
           docker compose up -d
