@@ -15,13 +15,23 @@ jobs:
         uses: hadolint/hadolint-action@v3.1.0
         with:
           dockerfile: ./${{ matrix.folders }}/Dockerfile
-  # docker-scan:
-  #   needs: [docker-image-linting]
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Checkout code
-  #       uses: actions/checkout@v7
-  #     - name: Docker Scan
-  #       uses: docker/scan-action@v2
-  #       with:
-  #         scan-type: 'all'
+  
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: docker login
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Build Docker Image $${{ matrix.folders }}
+        run: docker build -t ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folders }}:latest .
+        working-directory: ./${{ matrix.folders }}
+      - name: Run Trivy Scan on Docker Image $${{ matrix.folders }}
+        uses: aquasecurity/trivy-action@v1
+        with:
+          image-ref: ${{ vars.DOCKERHUB_USERNAME }}/devboard-${{ matrix.folders }}:latest
+          format: 'table'
+          exit-code: '1'
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
+        
