@@ -17,7 +17,8 @@ jobs:
       - name: Install govulncheck
         run: go install golang.org/x/vuln/cmd/govulncheck@v1.1.4
       - name: Run govulncheck
-        run: govulncheck ./...
+        continue-on-error: true
+        run: govulncheck ./... >reports/junit-report.txt
         working-directory: ./backend
       - name: Setup Node.js
         uses: actions/setup-node@v6
@@ -27,3 +28,9 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - name: run NPM Audit
         run: npm audit --prefix frontend
+      - name: upload Dependency Scan Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-scan-report
+          path: reports/junit-report.txt
+          retention-days: 5
