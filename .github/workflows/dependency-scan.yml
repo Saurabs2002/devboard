@@ -1,4 +1,4 @@
-# Goal- I have to ensure the packages & dependencies have been audited for security.
+# Goal- I have to ensure the packages & dependencies have been audited for security..
 name: Dependency Scanning
 on:
   workflow_call:
