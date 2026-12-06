@@ -10,3 +10,6 @@ jobs:
   # Secret Scan stage (with shift left)
   secret-scan:
     uses: ./.github/workflows/secret-scan.yml
+  # Dependency Scan stage (with shift left)
+  dependency-scan:
+    uses: ./.github/workflows/dependency-scan.yml
