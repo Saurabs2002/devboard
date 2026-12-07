@@ -1,5 +1,5 @@
 # Stage 1 — build the app into static files
-FROM node:20-alpine AS build
+FROM node:24-bookworm-slim AS build
 WORKDIR /app
 
 COPY package*.json ./
@@ -9,7 +9,7 @@ COPY . .
 RUN npm run build
 
 # Reuse the installed project-local Vite; don't install it globally.
-FROM node:20-alpine AS runtime
+FROM node:24-bookworm-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 
