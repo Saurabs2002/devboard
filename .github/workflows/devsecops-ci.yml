@@ -18,3 +18,7 @@ jobs:
   docker-scan:
     uses: ./.github/workflows/docker-scan.yml
     secrets: inherit
+  # Sonar Scan stage (with shift left)
+  sonar-scan:
+    uses: ./.github/workflows/sonar-scan.yml
+    secrets: inherit
