@@ -24,5 +24,6 @@ jobs:
     secrets: inherit
   # docker hub push stage (with shift left)
   push-dockerhub:
+    needs: [code-quality, secret-scan, dependency-scan, docker-scan, sonar-scan]
     uses: ./.github/workflows/push-dockerhub.yml
     secrets: inherit
