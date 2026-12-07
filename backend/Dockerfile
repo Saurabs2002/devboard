@@ -2,7 +2,7 @@
 # (No multi-stage yet — slimming the final image comes later in the course.)
 # syntax=docker/dockerfile:1
 
-FROM dhi.io/golang:1.22-dev AS build
+FROM dhi.io/golang:1.26-dev AS build
 WORKDIR /src
 
 COPY go.mod go.sum ./
