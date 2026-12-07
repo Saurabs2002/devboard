@@ -22,3 +22,7 @@ jobs:
   sonar-scan:
     uses: ./.github/workflows/sonar-scan.yml
     secrets: inherit
+  # docker hub push stage (with shift left)
+  push-dockerhub:
+    uses: ./.github/workflows/push-dockerhub.yml
+    secrets: inherit
