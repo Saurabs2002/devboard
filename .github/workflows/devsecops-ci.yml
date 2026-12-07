@@ -27,3 +27,7 @@ jobs:
     needs: [code-quality, secret-scan, dependency-scan, docker-scan, sonar-scan]
     uses: ./.github/workflows/push-dockerhub.yml
     secrets: inherit
+  deploy:
+    needs: [push-dockerhub]
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
